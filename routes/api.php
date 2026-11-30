@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthsDocumentsController;
 use App\Http\Controllers\CentralOfficeController;
 use App\Http\Controllers\CitasController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ObservaCitasController;
 use App\Http\Controllers\ProcedureController;
 use App\Http\Controllers\ProfesionalController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\KafkaController;
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\CapacitacionMediaController;
 use App\Http\Controllers\AgreementsController;
+use App\Http\Controllers\PoliciesAgreeController;
 
 Route::get('kafka/publish', [KafkaController::class, 'publish']);
 
@@ -131,6 +133,12 @@ Route::get('profesional-senders/utility',[ProfesionalSenderController::class,'ut
 
 Route::get('capacitacion-media',[CapacitacionMediaController::class,'index']);
 Route::get('agreements',[AgreementsController::class,'index']);
+
+Route::post('policies-agree',[PoliciesAgreeController::class,'store']);
+Route::get('policies-agree/{id}',[PoliciesAgreeController::class,'show']);
+Route::post('policies-agree/{id}/opt-code',[PoliciesAgreeController::class,'requestOptCode']);
+Route::post('policies-agree/{id}/agree',[PoliciesAgreeController::class,'agree']);
+Route::get('policies-agree',[PoliciesAgreeController::class,'get']);
 
 Route::get('metrics',[PrometheusController::class,'metrics']);
 

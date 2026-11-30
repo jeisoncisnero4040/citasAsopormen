@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models;
+use App\Domain\ClientName;
 
 use Carbon\Carbon;
 
@@ -94,6 +95,7 @@ class ClientView
         public ?string  $sn_responsable,
         public ?string  $pa_responsable,
         public ?string  $sa_responsable,
+        public bool $policiesAgree,
 
         public ?string $urlDocument = null
 
@@ -153,6 +155,7 @@ class ClientView
 
             usucrea: $data['usucrea'] ?? null,
             usumodi: $data['usumodi'] ?? null,
+            policiesAgree: $data['politicas_aceptadas'] ?? false,
 
             sabefirmar: $data['sabefirmar'] ?? null,
 
@@ -254,5 +257,18 @@ class ClientView
     }
     public function getUrlDocument():?string{
         return $this->urlDocument;
+    }
+    public function getCel(): ?string
+    {
+        return $this->cel;
+    }
+    public function getClientName(): ClientName
+    {
+        return new ClientName(
+            $this->pn,
+            $this->sn,
+            $this->pa,
+            $this->sa
+        );
     }
 }

@@ -144,6 +144,7 @@ class ClientRepository extends BaseRepository implements ClientRepositoryInterfa
             c2.pa_responsable,
             c2.sa_responsable,
             c2.patch_documento_asp AS url_document,
+            c2.politicas_aceptadas,
 
 
             RTRIM(ccb.ciudad) AS municipio,

@@ -5,6 +5,7 @@ namespace App\Kafka\Config;
 class TopicsConfig
 {
     public const ALLOWED_TOPICS = [
-        'audit-topic'
+        'audit-topic',
+        'client-topic'
     ];
 }

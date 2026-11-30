@@ -67,4 +67,22 @@ class Date
     {
         return new self($this->date->copy()->addDays($days));
     }
+    public function getYears(): int
+    {
+        return $this->date->age;
+    }
+
+
+    public function getMonths(): int
+    {
+        $diff = $this->date->diff(Carbon::now());
+
+        return $diff->m;
+    }
+    
+
+    public function getDays(): int
+    {
+        return (int)$this->date->format('d');
+    }
 }

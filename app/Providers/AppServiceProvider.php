@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Services\Prometheus\PrometheusService;
 use Illuminate\Support\ServiceProvider;
 
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -67,6 +68,30 @@ class AppServiceProvider extends ServiceProvider
             \App\Repositories\EpsRepository::class
         );
         $this->app->bind(
+            \App\Interfaces\ClientPort::class,
+            \App\Repositories\ClientRepo::class
+        );
+        $this->app->bind(
+            \App\Interfaces\DocumentPort::class,
+            \App\Repositories\DocumentRepository::class
+        );
+        $this->app->bind(
+            \App\Interfaces\RegimenPort::class,
+            \App\Repositories\RegimenRepository::class
+        );
+        $this->app->bind(
+            \App\Persistence\Ports\DatabasePort::class,
+            \App\Persistence\Services\Repository::class
+        );
+        $this->app->bind(
+            \App\Persistence\Ports\MetricsPort::class,
+            \App\Persistence\Services\PrometheusMetricsAdapter::class
+        );
+        $this->app->bind(
+            \App\Interfaces\PoliciesAgreePort::class,
+            \App\Repositories\PoliciesAgreeRepository::class
+        );
+        $this->app->bind(
             \App\Interfaces\StorageInterface::class,
             \App\Services\StorageService::class
         );
@@ -78,6 +103,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             \App\Interfaces\ClientDocumentPort::class,
             \App\Repositories\ClientDocumentRepository::class
+        );
+        $this->app->bind(
+            \App\Whatsapp\Ports\WhatsappPort::class,
+            \App\Whatsapp\Services\WhatsappService::class
         );
     }
 

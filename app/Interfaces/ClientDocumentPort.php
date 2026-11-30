@@ -8,5 +8,5 @@ use App\Domain\DocumentClient;
 interface ClientDocumentPort
 {
     public function get(Code $clientCode): array;
-    public function update(DocumentClient $documentClient): int;
+    public function update(DocumentClient $documentClient): void;
 }

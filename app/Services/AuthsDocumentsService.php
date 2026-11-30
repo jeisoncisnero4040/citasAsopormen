@@ -80,25 +80,18 @@ class AuthsDocumentsService extends BaseService
     public function createFromOnlyDocument(CreateMassiveAuthsDocumentsDto $dto, Pdf $file): array
     {
         $docuemntsCollection = [];
-        $updatedClientDocument = false;
-
+        
         $config = $dto->getTypeDocumentsAuthSplitDto();
         foreach ($config as  $item) {
             $subRangeIndex = new SubRangeIndex($item->getStartIndex(), $item->getEndIndex());
             $pdf= $this->pdfJoiner->splitBySubRange($file, $subRangeIndex);
             if($item->isDocumentUser()) {
                 $this->updateClientDocument($pdf, new Code($dto->getClientCode()));
-                $updatedClientDocument = true;
                 continue;
             }
             $keyStorage = $this->loadSplitPdf($dto, $pdf);
             $docuemntsCollection[] = $this->buildCommand($dto, $item, $keyStorage);
         }
-
-        if ($updatedClientDocument && empty($docuemntsCollection)) {
-            return [];
-        }
-
         $this->repository->createMany($docuemntsCollection);
         $dtoGet = new GetAuthsDocumentsDto(
             n_autoriza: $dto->getNAutoriza(),

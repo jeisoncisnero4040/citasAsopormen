@@ -14,4 +14,8 @@ class Code
     {
         return $this->code;
     }
+    public function __equals(Code $other): bool
+    {
+        return $this->code === $other->getCode();
+    }
 }

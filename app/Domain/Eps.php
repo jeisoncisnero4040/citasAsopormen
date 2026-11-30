@@ -2,7 +2,7 @@
 namespace App\Domain;
 
 use App\Domain\Code;
-
+use App\Domain\Regimen;
 class Eps
 {
     public function __construct(
@@ -20,6 +20,8 @@ class Eps
     {
         return $this->name;
     }
+
+
 
     public function getNit(): Code
     {

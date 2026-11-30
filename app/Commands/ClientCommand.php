@@ -159,7 +159,6 @@ class ClientCommand implements Persistable
             'cod_ciudad'=>$this->distric,
             'zona1'=>$this->neighborhood,
                         
-            'usumodi'=>$this->user,
             
 
         ];
@@ -176,7 +175,7 @@ class ClientCommand implements Persistable
             'codigo'=>$this->code,
             'audio'=>'0',
             'tip_discapacidad' => is_numeric($this->typeDissabled) ? (int)$this->typeDissabled : 0,
-            'tipo_persona'=>'0',
+            'tipo_persona'=>'2',
             'email_facte'=>$this->email,
             'pn_responsable'=>$this->guardianFirstName??'',
             'sn_responsable'=>$this->guardianMiddleName??'',

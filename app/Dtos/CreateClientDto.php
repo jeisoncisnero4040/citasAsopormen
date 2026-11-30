@@ -3,7 +3,10 @@
 namespace App\Dtos;
 
 
-
+/**
+ * @deprecated This DTO is deprecated and should not be used for new implementations.
+ * new Dto is StoreClientDto.php
+ */
 class CreateClientDto
 {
     private string $documentType;

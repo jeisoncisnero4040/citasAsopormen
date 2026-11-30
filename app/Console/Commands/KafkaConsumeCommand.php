@@ -16,7 +16,10 @@ class KafkaConsumeCommand extends Command
     {
 
         $handlers = [
-            app(\App\Kafka\Strategies\AuditEventHandler::class)
+            app(\App\Kafka\Strategies\AuditEventHandler::class),
+            app(\App\Kafka\Strategies\PolicieAgreeCreateHandler::class),
+            app(\App\Kafka\Strategies\SendOptCodeHandler::class)
+            
 
         ];
         $registry = new EventHandlerRegistry($handlers);

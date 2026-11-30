@@ -25,7 +25,10 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Carbon;
 
-
+/**
+ * Deprecated service for managing clients
+ * @deprecated This service is deprecated and should not be used for new implementations.
+ */
 class ClientService extends BaseService{
     private ResponseManager $responseManager;
     private EmailService $emailService;
@@ -53,6 +56,9 @@ class ClientService extends BaseService{
         $this->storage = $storage;
         $this->queueService = $queueService;
     }
+    /**
+     * @deprecated This method is deprecated and should not be used for new implementations.
+     */
     public function create(CreateClientDto $dto, ?UploadedFile $image, ?UploadedFile $document,UserRequesting $userRequesting):array{
         
         $codeMun= $dto->getMunicipality();
@@ -233,7 +239,7 @@ class ClientService extends BaseService{
     }
 
 
-    public function getDataClientByHistoryId($request)
+    public function getDataClientByHistoryId(array $request)
     {
         ClientRequest::historyIdValidate($request);
 
@@ -266,7 +272,7 @@ class ClientService extends BaseService{
 
     }
 
-    public function getAuthorizationsByCliencode($clientCode){
+    public function getAuthorizationsByCliencode(string $clientCode){
         $clientCode=trim($clientCode);
         if (empty($clientCode)) {
             throw new BadRequestException("el parametro de búsqueda debe ser válido",400);

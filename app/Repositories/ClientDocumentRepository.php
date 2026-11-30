@@ -17,12 +17,12 @@ class ClientDocumentRepository extends BaseRepository implements ClientDocumentP
         $result = $this->sendQuery($query, [$clientCode->getCode()]);
         return array_map(fn($item) => DocumentClient::createFromArray((array)$item), $result);
     }
-    public function update(DocumentClient $documentClient): int
+    public function update(DocumentClient $documentClient): void
     {
         $query = "UPDATE cliente2 
                   SET patch_documento_asp = ?
                   WHERE codigo = ?";
-        return $this->sendQuery($query, [
+        $this->sendQuery($query, [
             $documentClient->getKeyStorage()?->getKey(),
             $documentClient->getCode()->getCode()],
         'update');
