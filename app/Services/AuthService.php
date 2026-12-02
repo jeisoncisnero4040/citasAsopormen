@@ -30,7 +30,7 @@ class AuthService{
     public function login($request){
         AuthRequest::loginRequestValidate( $request);
         $user = $this->userService::where('cedula', $request['cedula'])
-        ->select('cedula','usuario','password','estado','permisomc','rol_id','ID AS id' )
+        ->select('cedula','usuario','password','estado','permisomc','rol_id','ID AS id','sede' )
         ->first();
 
         if (!$user || !Hash::check($request['password'], $user->password)) {

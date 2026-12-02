@@ -9,6 +9,9 @@ use App\Domain\Consecutive;
 use App\Exceptions\CustomExceptions\ForbidenException;
 use App\Domain\Date;
 use App\Domain\Code;
+use App\Domain\Tarife;
+use App\Services\ExternalProceduresService;
+use App\Dtos\GetExrenalProcedureDto;
 
 final class AuthCommand
 {
@@ -176,5 +179,23 @@ final class AuthCommand
        return "el usuario {$user->getUsername()} ha eliminado la autorización con numero de autorizacion {$this->authCode}
          y los siguientes las citas asociadas con ids : ". implode(", ", $idsApposAsossiate) . " el dia ". date("Y-m-d H:i:s");
     }
+    /**
+     * valida que si no es temporal, cumpla que tenga codigo mipres si el procedimiento lo obliga
+     *
+     * @param ExternalProceduresService $externalProceduresService
+     * @return bool
+     */
+    public function validateMipresRequirement(ExternalProceduresService $externalProceduresService): bool
+    {
+        $procedure = $externalProceduresService->find(new GetExrenalProcedureDto(
+            tarife: $this->getTarifeCode(),
+            code: $this->cupCode
+        ));
+        
+        return !$procedure->requiresMipres()
+            || $this->isTempory
+            || $this->mipressCode !== null;
+    }
+
 
 }

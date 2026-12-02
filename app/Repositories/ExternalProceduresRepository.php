@@ -20,7 +20,8 @@ final class ExternalProceduresRepository extends BaseRepository implements Exter
             select RTRIM(pr.codigo) AS cod,
             RTRIM(pr.descrip) as nombre ,
             pr.inactivo,
-            es.Descripcion AS especialidad
+            es.Descripcion AS especialidad,
+            pr.obliga_mipres
             from procdent pr
             inner join tarifas ta ON ta.tarifa = pr.cod_enti
             INNER JOIN especialidadAsp es ON es.id = pr.especialidadAsp
@@ -36,7 +37,8 @@ final class ExternalProceduresRepository extends BaseRepository implements Exter
     {
         $baseQuery="SELECT RTRIM(pr.codigo) AS cod,
             RTRIM(pr.descrip) as nombre ,
-            es.Descripcion AS especialidad
+            es.Descripcion AS especialidad,
+            pr.obliga_mipres
             from procdent pr
             INNER JOIN especialidadAsp es ON es.id = pr.especialidadAsp
             WHERE 1=1

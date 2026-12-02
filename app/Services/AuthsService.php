@@ -20,6 +20,9 @@ use App\Services\ExternalProceduresService;
 use App\Dtos\GetExrenalProcedureDto;
 use App\Services\EpsService;
 use App\Dtos\GetEpsDto;
+use App\Models\ExternProcedure;
+use App\Commands\AuthCommand;
+
 
 class AuthsService extends BaseService{
     private AuthsInterface $authsRepository;
@@ -63,6 +66,7 @@ class AuthsService extends BaseService{
             ->withEps($eps);
 
         $authCommands = $authsBuilder->buildMany($dto->getProcedures());
+        $this->validateProceduresMipres($authCommands);
         $exampleAuthCommand = $authCommands[0];
         $authExists = $this->authsRepository->checkAuthExists($exampleAuthCommand, $eps);
         if ($authExists) {
@@ -240,5 +244,21 @@ class AuthsService extends BaseService{
 
             ->all();
     }
+    /**
+     * @param AuthCommand[] $auths
+     * @throws BadRequestException if any auth has procedures that do not require MIPRES
+     * 
+     */
+    private function validateProceduresMipres(array $auths): void
+    {
+        foreach ($auths as $auth) {
+            $mipresValid = $auth->validateMipresRequirement($this->procedures);
+            if (!$mipresValid) {
+                throw new BadRequestException("Para la tarifa {$auth->getTarifeCode()} y el procedimiento {$auth->getCupCode()} se requiere MIPRES", 400);
+            }
+
+        }
+    }
+        
 
 }

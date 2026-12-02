@@ -32,7 +32,7 @@ class CentralOfficeService
         }
     
         foreach($offices as $office){
-             
+            $office->direccion = trim($office->direccion);
             $office->direccion = trim($office->direccion) . ' BARRIO ' . trim($office->barrio);
         }
     
