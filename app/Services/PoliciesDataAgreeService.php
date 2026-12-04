@@ -84,7 +84,7 @@ class PoliciesDataAgreeService
     {
         $policiesAgree = $this->repo->findById($dto->getId());
         if (!$policiesAgree) { throw new NotFoundException("No se encontro el acuerdo de politicas");}
-        $policiesAgree->agree($dto->getOptCode());
+        $policiesAgree->agree();
         $policiesAgree->getMetadata()->setIp($dto->getIpAddress());
         $policiesAgree->getMetadata()->setUserAgent($dto->getUserAgent());
         $this->repo->accept($dto->getId(), $policiesAgree);
@@ -118,11 +118,15 @@ class PoliciesDataAgreeService
             clientName: $client->getClientName(),
             id: $policiesAgree->getId()
         );
-        $this->whatsapp->sendTemplate(Message::toTemplate(
+        $message = $this->whatsapp->sendTemplate(Message::toTemplate(
             receiver: $policiesAgree->getPhone(),
             templateId: TemplatesIds::NEW_AGREE_POLICIES,
             posicionable: $dataMsmsAgreePolicies
         ));
+        $metadataAccept = $policiesAgree->getMetadata();
+        $metadataAccept->setSidMessage($message->getMessageSid());
+        $this->repo->update($id, $policiesAgree);
+
     }
     public function sendOptCode(Code $id): void
     {

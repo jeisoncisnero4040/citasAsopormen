@@ -61,7 +61,7 @@ class PoliciesAgreeController extends Controller
     public function agree(Request $request, string $id): JsonResponse
     {
         $dto = AgreePoliciesDto::fromArray(
-            [...$request->all(), 'id' => $id],
+            ['id' => $id],
             (string) $request->ip(),
             (string) $request->userAgent()
         );

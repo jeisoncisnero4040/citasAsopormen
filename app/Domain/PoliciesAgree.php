@@ -75,13 +75,13 @@ class PoliciesAgree implements Serializable{
         $this->dataMessage = $dataMessage;
     }
 
-    public function agree(Code $codeFromClient): void
+    public function agree(): void
     {
         if ($this->agreed) {throw new BadRequestException("Las politicas ya fueron aceptadas");}
-        if (!$this->optCode->isGenerated()) {throw new BadRequestException("No se ha generado un codigo OTP");}
-        if ($this->optCode->isExpired()) {throw new BadRequestException("El Codigo ingresado ha Expirado");}
-        if (!$this->optCode->validate($codeFromClient)) {throw new BadRequestException("El Codigo ingresado no es valido");
-        }
+       // if (!$this->optCode->isGenerated()) {throw new BadRequestException("No se ha generado un codigo OTP");}
+        //if ($this->optCode->isExpired()) {throw new BadRequestException("El Codigo ingresado ha Expirado");}
+
+        
         $this->agreed = true;
         $this->acceptedAt = Date::now();
         $this->revokedAt = null;

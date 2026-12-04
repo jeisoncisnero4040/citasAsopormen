@@ -696,7 +696,21 @@ class ClientController extends Controller{
                 status:200
                 );
     }
+    public function store(Request $request){
+        
+        ClientRequest::validateDataCreateClient($request->all());
+        $dto=CreateClientDto::fromArray($request->all());
+        $user=$this->user();
+        $image = $request->file('image',null);
+        $document = $request->file('document',null);
+        $response = $this->clientService->create(dto:$dto,image:$image,document:$document,userRequesting:$user);
 
+        return response()->json(
+                data:$this->responseManager->created($response),
+                status:201
+        );
+
+    }
     public function getUtility(){
         return response()->json(
             data:$this->clientService->getUtilitiesUser(),
